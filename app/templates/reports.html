@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+
+{% block title %}Reports{% endblock %}
+
+{% block content %}
+    <h1 class="mb-4">Reports</h1>
+    <div class="list-group">
+        <a href="{{ url_for('routes.generate_report', report_type='financial_summary') }}" class="list-group-item list-group-item-action">Financial Summary</a>
+        <a href="{{ url_for('routes.generate_report', report_type='donor_list') }}" class="list-group-item list-group-item-action">Donor List</a>
+        <a href="{{ url_for('routes.generate_report', report_type='volunteer_hours') }}" class="list-group-item list-group-item-action">Volunteer Hours</a>
+    </div>
+{% endblock %}

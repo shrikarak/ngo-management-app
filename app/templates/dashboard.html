@@ -1,0 +1,46 @@
+{% extends 'base.html' %}
+
+{% block title %}Dashboard{% endblock %}
+
+{% block content %}
+    <h1 class="mb-4">Dashboard</h1>
+    <p class="lead">Welcome, {{ current_user.username }}!</p>
+
+    <div class="row">
+        <div class="col-md-4">
+            <div class="card text-white bg-primary mb-3">
+                <div class="card-header">Total Projects</div>
+                <div class="card-body">
+                    <h5 class="card-title">{{ stats.total_projects }}</h5>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card text-white bg-success mb-3">
+                <div class="card-header">Total Donations</div>
+                <div class="card-body">
+                    <h5 class="card-title">${{ stats.total_donations }}</h5>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card text-white bg-info mb-3">
+                <div class="card-header">Total Volunteers</div>
+                <div class="card-body">
+                    <h5 class="card-title">{{ stats.total_volunteers }}</h5>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="mt-5">
+        <h2>Recent Activities</h2>
+        <ul class="list-group">
+            {% for activity in recent_activities %}
+                <li class="list-group-item">{{ activity.description }} - <small class="text-muted">{{ activity.timestamp }}</small></li>
+            {% else %}
+                <li class="list-group-item">No recent activities.</li>
+            {% endfor %}
+        </ul>
+    </div>
+{% endblock %}

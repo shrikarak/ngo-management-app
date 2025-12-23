@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+
+{% block title %}Welcome{% endblock %}
+
+{% block content %}
+    <div class="jumbotron text-center">
+        <h1 class="display-4">Welcome to the NGO Management App</h1>
+        <p class="lead">A platform to manage NGO operations, volunteers, and donations effectively.</p>
+        <hr class="my-4">
+        <p>You can explore our projects, become a volunteer, or make a donation to support our cause.</p>
+        <a class="btn btn-primary btn-lg" href="{{ url_for('routes.projects') }}" role="button">View Projects</a>
+    </div>
+
+    <div class="row mt-5">
+        <div class="col-md-4">
+            <h2>Our Mission</h2>
+            <p>To empower communities and individuals to create a better future for themselves.</p>
+        </div>
+        <div class="col-md-4">
+            <h2>Get Involved</h2>
+            <p>You can contribute by volunteering your time, making a donation, or by spreading the word about our work.</p>
+        </div>
+        <div class="col-md-4">
+            <h2>Contact Us</h2>
+            <p>For any inquiries, please feel free to contact us at info@ngo.com.</p>
+        </div>
+    </div>
+{% endblock %}

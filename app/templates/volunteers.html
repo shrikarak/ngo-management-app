@@ -1,0 +1,45 @@
+{% extends 'base.html' %}
+
+{% block title %}Volunteers{% endblock %}
+
+{% block content %}
+    <h1 class="mb-4">Our Volunteers</h1>
+    <div class="row">
+        {% for volunteer in volunteers %}
+            <div class="col-md-4">
+                <div class="card mb-4">
+                    <div class="card-body">
+                        <h5 class="card-title">{{ volunteer.name }}</h5>
+                        <p class="card-text">Skills: {{ volunteer.skills }}</p>
+                        <p class="card-text">Availability: {{ volunteer.availability }}</p>
+                    </div>
+                </div>
+            </div>
+        {% else %}
+            <div class="col">
+                <p>No volunteers to display.</p>
+            </div>
+        {% endfor %}
+    </div>
+    <hr>
+    <h2>Become a Volunteer</h2>
+    <form>
+        <div class="mb-3">
+            <label for="name" class="form-label">Name</label>
+            <input type="text" class="form-control" id="name" required>
+        </div>
+        <div class="mb-3">
+            <label for="email" class="form-label">Email</label>
+            <input type="email" class="form-control" id="email" required>
+        </div>
+        <div class="mb-3">
+            <label for="skills" class="form-label">Skills</label>
+            <textarea class="form-control" id="skills" rows="3"></textarea>
+        </div>
+        <div class="mb-3">
+            <label for="availability" class="form-label">Availability</label>
+            <input type="text" class="form-control" id="availability">
+        </div>
+        <button type="submit" class="btn btn-primary">Register</button>
+    </form>
+{% endblock %}
